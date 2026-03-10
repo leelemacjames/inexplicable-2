@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Constructing the Inexplicable</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@300;400&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --paper: #fffcf7;
+      --ink: #1c1917;
+      --muted: #78716c;
+      --accent: #b5452a;
+      --accent-2: #b8860b;
+      --accent-3: #6b5b3a;
+      --warm: #b5452a;
+      --soft: rgba(181,69,42,0.06);
+      --soft-2: rgba(184,134,11,0.06);
+      --soft-3: rgba(107,91,58,0.06);
+      --line: rgba(0,0,0,0.08);
+      --shadow: 0 1px 4px rgba(0,0,0,0.06);
+      --radius: 22px;
+      --max: 1240px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Source Sans 3", -apple-system, system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        
+        var(--bg);
+      line-height: 1.68;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    img { max-width: 100%; display: block; }
+
+    .shell { max-width: var(--max); margin: 0 auto; padding: 24px 20px 80px; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      background: linear-gradient(135deg, #fffcf7 0%, #f5f0e8 58%, #faf8f5 100%);
+      box-shadow: var(--shadow);
+      padding: 56px 34px 34px;
+      margin-top: 12px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      right: -90px;
+      top: -120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(181,69,42,0.1) 0%, rgba(181,69,42,0.03) 45%, transparent 72%);
+      pointer-events: none;
+    }
+
+    .eyebrow { font-family: "JetBrains Mono", monospace;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(181,69,42,0.2);
+      background: rgba(255,255,255,0.82);
+      color: var(--accent);
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 18px;
+    }
+
+    h1, h2, h3 { font-family: "Cormorant Garamond", serif; line-height: 1.12; margin: 0 0 14px; }
+    h1 { font-size: clamp(2.5rem, 6vw, 4.7rem); max-width: 900px; }
+    h2 { font-size: clamp(1.65rem, 3vw, 2.5rem); }
+    h3 { font-size: 1.2rem; }
+    h4 { font-size: 1rem; }
+
+    .lede {
+      font-size: 1.14rem;
+      color: var(--muted);
+      max-width: 950px;
+      margin-bottom: 24px;
+    }
+
+    .thesis {
+      border-left: 5px solid var(--accent);
+      background: rgba(255,255,255,0.86);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      max-width: 980px;
+      font-size: 1.06rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 0.9fr;
+      gap: 18px;
+      align-items: start;
+      margin-top: 24px;
+    }
+
+    .mini-panel {
+      background: rgba(255,255,255,0.88);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .mini-panel ul { margin: 10px 0 0 18px; }
+
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(16px);
+      background: rgba(250,248,245,0.88);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      margin: 26px 0 30px;
+    }
+
+    .nav-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 12px 20px;
+    }
+
+    .nav-inner a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--ink);
+      font-size: 0.94rem;
+      text-decoration: none;
+    }
+
+    section {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 30px;
+      margin-bottom: 26px;
+    }
+
+    .section-intro { color: var(--muted); max-width: 980px; }
+
+    .grid-2, .grid-3, .grid-4 {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      background: linear-gradient(180deg, #fffcf7 0%, #faf6ef 100%);
+    }
+
+    .quote {
+      border: 1px solid rgba(181,69,42,0.12);
+      background: var(--soft);
+      border-radius: 18px;
+      padding: 18px;
+      font-size: 1.04rem;
+    }
+
+    .tag-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .tag {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      border-radius: 16px;
+      overflow: hidden;
+    }
+
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      background: #f5f0e8;
+      font-size: 0.96rem;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .process {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .process .step {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      background: linear-gradient(180deg, #fffcf7 0%, #faf6ef 100%);
+    }
+
+    .num {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent);
+      color: white;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .pill-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 16px 0 8px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    .filter-btn.active {
+      border-color: rgba(181,69,42,0.3);
+      background: var(--soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .domain-card {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      overflow: hidden;
+      background: #fff;
+      margin-top: 16px;
+    }
+
+    .domain-head {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 18px;
+      padding: 20px;
+      background: linear-gradient(135deg, #faf6ef 0%, #fffcf7 100%);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .summary-box {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      background: #fff;
+    }
+
+    .statement-list {
+      padding: 18px 20px 8px;
+      display: grid;
+      gap: 12px;
+    }
+
+    details.statement {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #faf8f5;
+      overflow: hidden;
+    }
+
+    details.statement[open] {
+      background: white;
+      box-shadow: inset 0 0 0 1px rgba(181,69,42,0.06);
+    }
+
+    details.statement summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 16px 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    details.statement summary::-webkit-details-marker { display: none; }
+
+    .statement-meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .statement-body {
+      padding: 0 18px 18px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .lens {
+      border-radius: 14px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .lens h4 { margin-bottom: 8px; }
+    .lens.mech { border-left: 4px solid var(--accent); }
+    .lens.cart { border-left: 4px solid var(--accent-2); background: var(--soft-2); }
+    .lens.witt { border-left: 4px solid var(--accent-3); background: var(--soft-3); }
+
+    .compare {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .compare .col {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      background: white;
+    }
+
+    .gallery-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      background: #fff;
+      min-height: 100%;
+    }
+
+    .exercise {
+      border: 1px dashed #b7c4d6;
+      border-radius: 16px;
+      padding: 16px;
+      background: #faf8f5;
+    }
+
+    .exercise strong { color: var(--ink); }
+
+    .rubric {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .rubric .cell {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      background: #fff;
+    }
+
+    .footer {
+      color: var(--muted);
+      font-size: 0.94rem;
+      text-align: center;
+      padding: 10px 0 0;
+    }
+
+    .kicker { font-family: "JetBrains Mono", monospace;
+      color: var(--warm);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    .note {
+      border-left: 4px solid var(--warm);
+      background: rgba(181,69,42,0.04);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 1080px) {
+      .hero-grid, .domain-head, .grid-4, .grid-3, .compare, .rubric, .process { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 760px) {
+      .hero-grid, .grid-2, .grid-3, .grid-4, .compare, .rubric, .process, .domain-head { grid-template-columns: 1fr; }
+      .hero { padding: 34px 22px 24px; }
+      section { padding: 22px; }
+      .nav-inner { padding: 10px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="hero" id="top">
+      <div class="eyebrow">Teaching page • philosophy of science • classroom-ready</div>
+      <h1>Constructing the Inexplicable</h1>
+      <p class="lede">An extensive teaching piece on how scientific explanation works through models, metaphors, mathematical structure, visual construction, and disciplined simplification rather than direct access to hidden reality.</p>
+      <div class="thesis">
+        <strong>Central thesis:</strong> scientific explanation is not the revelation of hidden mechanisms but the construction of effective linguistic and mathematical tools that compress empirical patterns within specific domains.
+      </div>
+      <p style="margin-top:16px;"><a href="https://leelemacjames.github.io/explanationCompression/" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:var(--accent);color:white;font-weight:600;font-size:0.9rem;text-decoration:none;">Read the full illustrated walkthrough &rarr;</a></p>
+      <div class="hero-grid">
+        <div class="mini-panel">
+          <h3>What this page does</h3>
+          <ul>
+            <li>distinguishes kinds of scientific explanation</li>
+            <li>shows how classroom language can mislead as well as clarify</li>
+            <li>uses Wittgenstein and Cartwright as interpretive lenses</li>
+            <li>extends the argument from language to scientific images</li>
+            <li>ends with a reusable 3-step explanation method and exercises</li>
+          </ul>
+        </div>
+        <div class="mini-panel">
+          <h3>How to use it</h3>
+          <ul>
+            <li>read as a long-form essay</li>
+            <li>use in teacher training</li>
+            <li>turn the domain sections into seminar discussion</li>
+            <li>open the statement cards as mini case studies</li>
+            <li>adapt the exercises for students aged 16+</li>
+          </ul>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <nav class="sticky-nav">
+    <div class="nav-inner">
+      <a href="#orientation">Orientation</a>
+      <a href="#taxonomy">Taxonomy</a>
+      <a href="#lineage">Lineage</a>
+      <a href="#levels">Levels</a>
+      <a href="#compression">Compression</a>
+      <a href="#images">Constructed images</a>
+      <a href="#domains">Domain explorer</a>
+      <a href="#method">3-step method</a>
+      <a href="#glossary">Glossary</a>
+      <a href="#exercises">Exercises</a>
+    </div>
+  </nav>
+
+  <main class="shell">
+    <section id="orientation">
+      <div class="kicker">1. Orientation</div>
+      <h2>What kind of thing is a scientific explanation?</h2>
+      <p class="section-intro">Many textbooks quietly suggest that explanation means revealing the hidden machinery of reality. But scientific practice is usually more indirect. It builds models, idealizations, conventions, diagrams, and compressed phrases that work extremely well in limited settings. The danger begins when those tools are mistaken for literal pictures of what the world finally is.</p>
+      <div class="grid-2">
+        <div class="quote">
+          We often teach students as though science moves from observation straight to truth. In practice it often moves from observation to model, from model to representation, and only then to carefully managed interpretation.
+        </div>
+        <div class="card">
+          <h3>What this teaching piece does</h3>
+          <p>This teaching piece is built not just as a critique of misleading textbook language but as a positive framework. It says what explanation is, how it functions, why it succeeds, and where it overreaches.</p>
+          <div class="tag-row">
+            <span class="tag">domain-bound</span>
+            <span class="tag">model-mediated</span>
+            <span class="tag">linguistically framed</span>
+            <span class="tag">often visualized</span>
+          </div>
+        </div>
+      </div>
+      <div class="process">
+        <div class="step"><div class="num">1</div><h3>Observe</h3><p>Scientists gather measurements, regularities, anomalies, and repeatable patterns.</p></div>
+        <div class="step"><div class="num">2</div><h3>Model</h3><p>Those patterns are organized into equations, diagrams, idealizations, and simulations.</p></div>
+        <div class="step"><div class="num">3</div><h3>Phrase</h3><p>The model is converted into teachable language such as “heat flows” or “current is pushed.”</p></div>
+        <div class="step"><div class="num">4</div><h3>Misread</h3><p>Trouble begins when the phrase is treated as direct ontology rather than useful explanatory compression.</p></div>
+      </div>
+    </section>
+
+    <section id="taxonomy">
+      <div class="kicker">2. Taxonomy</div>
+      <h2>A taxonomy of scientific explanation</h2>
+      <p class="section-intro">One of the central educational problems is that all explanations are often treated as if they were mechanistic. They are not. Science explains in several distinct ways, and much confusion comes from forcing one style to do the work of another.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Type of explanation</th>
+            <th>What it mainly does</th>
+            <th>Typical shape</th>
+            <th>Example</th>
+            <th>Main educational risk</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Mechanistic</td>
+            <td>Describes a process or causal chain</td>
+            <td>Step-by-step interaction story</td>
+            <td>Enzyme catalysis</td>
+            <td>Students think all explanations must be causal narratives</td>
+          </tr>
+          <tr>
+            <td>Model-based</td>
+            <td>Works within an idealized framework</td>
+            <td>Equation plus assumptions</td>
+            <td>Ideal gas law, Snell's law</td>
+            <td>Model assumptions disappear from view</td>
+          </tr>
+          <tr>
+            <td>Statistical</td>
+            <td>Explains large-scale order from many microstates</td>
+            <td>Distribution, average, ensemble</td>
+            <td>Entropy increase</td>
+            <td>Students replace probability with metaphor like “disorder”</td>
+          </tr>
+          <tr>
+            <td>Symmetry-based</td>
+            <td>Derives constraints from invariance</td>
+            <td>Conservation or transformation relation</td>
+            <td>Noether-style arguments</td>
+            <td>Conservation sounds like metaphysical law rather than formal consequence</td>
+          </tr>
+          <tr>
+            <td>Phenomenological</td>
+            <td>Captures behaviour without deep ontological commitment</td>
+            <td>Empirical rule or fit</td>
+            <td>Dark matter inference from rotation curves</td>
+            <td>Success gets mistaken for literal revelation</td>
+          </tr>
+          <tr>
+            <td>Computational</td>
+            <td>Reproduces behaviour through algorithm or simulation</td>
+            <td>Rules, iteration, numerical model</td>
+            <td>Climate or neural simulations</td>
+            <td>Simulation output is mistaken for direct evidence</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="note">Pedagogical takeaway: before asking whether an explanation is good, ask what <em>kind</em> of explanation it is trying to be.</div>
+    </section>
+
+    <section id="lineage">
+      <div class="kicker">3. Philosophy lineage</div>
+      <h2>Where this argument sits in philosophy of science</h2>
+      <p class="section-intro">The page is centered on Wittgenstein and Cartwright, but the broader framework becomes stronger when the argument is placed within a wider lineage of thinkers concerned with models, realism, language, and explanatory utility.</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Thinker</th>
+            <th>Core relevance here</th>
+            <th>Use in teaching</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Wittgenstein</td>
+            <td>Meaning comes from use; many confusions come from moving words outside their language-games.</td>
+            <td>Use when everyday words like “flow,” “push,” “resist,” or “obey” mislead students.</td>
+          </tr>
+          <tr>
+            <td>Cartwright</td>
+            <td>Laws function inside patchy, domain-specific models rather than as transparent mirrors of reality.</td>
+            <td>Use when idealizations are being mistaken for universal truths.</td>
+          </tr>
+          <tr>
+            <td>Duhem</td>
+            <td>Tests of theory depend on background assumptions and auxiliary hypotheses.</td>
+            <td>Useful for showing why scientific statements arrive as bundles, not isolated truths.</td>
+          </tr>
+          <tr>
+            <td>Kuhn</td>
+            <td>Explanatory standards are historically structured by paradigms.</td>
+            <td>Use to show students that what counts as a good explanation can change over time.</td>
+          </tr>
+          <tr>
+            <td>van Fraassen</td>
+            <td>Empirical adequacy may matter more than full realism.</td>
+            <td>Helpful when students think successful science must imply literal truth.</td>
+          </tr>
+          <tr>
+            <td>Hacking</td>
+            <td>Manipulation and intervention can support a measured form of realism.</td>
+            <td>Useful as a tension point: not everything is merely language or convenience.</td>
+          </tr>
+          <tr>
+            <td>Dennett</td>
+            <td>Useful explanatory stances can work without exposing inner essence.</td>
+            <td>Helpful for discussing explanatory levels and competent simplification.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="compare">
+        <div class="col">
+          <h3>Wittgenstein asks</h3>
+          <p>What is the language doing here? Which words are being borrowed from ordinary life, and what confusion do they invite?</p>
+        </div>
+        <div class="col">
+          <h3>Cartwright asks</h3>
+          <p>Under what conditions does this model work? Which assumptions, idealizations, and boundary conditions are being hidden?</p>
+        </div>
+        <div class="col">
+          <h3>Dennett adds</h3>
+          <p>At what explanatory level is this description useful? Is it a good stance even if it is not an ultimate revelation?</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="levels">
+      <div class="kicker">4. Levels of representation</div>
+      <h2>Where confusion usually happens</h2>
+      <p class="section-intro">Many educational confusions can be explained by a simple layered structure. A teacher moves from observation to model and then from model to phrase. Students often hear only the phrase and mistake it for the ontology.</p>
+      <div class="grid-4">
+        <div class="card"><h3>Level 1: Observation</h3><p>What is measured, seen, recorded, or inferred from apparatus.</p></div>
+        <div class="card"><h3>Level 2: Mathematical model</h3><p>Equations, symmetry conditions, fitted parameters, and idealized structure.</p></div>
+        <div class="card"><h3>Level 3: Teaching phrase</h3><p>Portable classroom language such as “force causes acceleration” or “heat flows.”</p></div>
+        <div class="card"><h3>Level 4: Ontological overreach</h3><p>The false step where phrase is treated as the literal furniture of reality.</p></div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Example</th><th>Observation / formal level</th><th>Classroom phrase</th><th>Typical confusion</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Thermodynamics</td><td>Net energy transfer with statistical constraints</td><td>Heat flows from hot to cold</td><td>Heat is imagined as a substance</td></tr>
+          <tr><td>Electric circuits</td><td>Charge drift in an electric field</td><td>The battery pushes electrons</td><td>Battery is imagined as a tiny mechanical pusher</td></tr>
+          <tr><td>Relativity</td><td>Frame-dependent proper time relations</td><td>Moving clocks run slower</td><td>Clocks are imagined as physically jammed</td></tr>
+          <tr><td>Astronomy</td><td>Rotation-curve inference</td><td>Dark matter holds galaxies together</td><td>Placeholder model becomes a grasped object</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="compression">
+      <div class="kicker">5. Explanatory compression</div>
+      <h2>The hinge concept</h2>
+      <p class="section-intro">Explanatory compression is the conjunction that unifies the argument. Scientific explanations work because they are compact. They gather vast, messy, distributed behaviour into transportable forms: a phrase, a law, a graph, a diagram, a parameter, an image, or a simulation. Their success does not remove their constructed character.</p>
+      <div class="quote">“Heat flows from hot to cold” is pedagogically powerful precisely because it compresses an enormous amount of molecular and statistical behaviour into a phrase that can travel quickly across problems. That usefulness is real. So is the distortion.</div>
+      <div class="process">
+        <div class="step"><div class="num">1</div><h3>Data density</h3><p>The world presents more detail than a learner can handle all at once.</p></div>
+        <div class="step"><div class="num">2</div><h3>Conceptual reduction</h3><p>Science compresses detail into variables, laws, symbols, and schemas.</p></div>
+        <div class="step"><div class="num">3</div><h3>Linguistic packaging</h3><p>The compressed structure is given memorable language and images.</p></div>
+        <div class="step"><div class="num">4</div><h3>Productive risk</h3><p>The same compression that makes teaching possible also creates misreadings.</p></div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Compressed statement</th><th>What is compressed away</th><th>Why it persists</th><th>How to repair it</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>A net force causes acceleration</td><td>Frame conditions, vector sums, ideal bodies</td><td>Fast entry to Newtonian thinking</td><td>Add the model domain and equation structure</td></tr>
+          <tr><td>Entropy is disorder</td><td>Microstate counting, ensemble reasoning, isolation conditions</td><td>Memorable first approximation</td><td>Replace “disorder” with accessible-state language</td></tr>
+          <tr><td>Electricity flows like water</td><td>Field propagation, conventions, charge carrier differences</td><td>Excellent beginner intuition</td><td>Mark clearly where analogy breaks down</td></tr>
+          <tr><td>Dark matter holds galaxies together</td><td>Inference, model competition, observational limits</td><td>Narrative clarity</td><td>State that it is a successful explanatory posit</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="images">
+      <div class="kicker">6. Constructed images</div>
+      <h2>Scientific seeing is also constructed</h2>
+      <p class="section-intro">One of the strongest extensions of this argument is the move from language to visualization. Images feel immediate. That is exactly why they deserve philosophical scrutiny. Scientific images are rarely raw. They are assembled outputs of instruments, filtering, reconstruction, contrast choices, and interpretive conventions.</p>
+      <div class="grid-3">
+        <div class="gallery-card">
+          <h3>Femto-photography</h3>
+          <p>Appears to show light itself moving in slow motion. What is actually shown is a reconstructed composite built from repeated events and staggered photon arrivals.</p>
+        </div>
+        <div class="gallery-card">
+          <h3>Pale Blue Dot</h3>
+          <p>Appears to show Earth in a literal beam of light. The image combines Earth’s signal with observer-dependent lens flare produced by the optics.</p>
+        </div>
+        <div class="gallery-card">
+          <h3>Brain and space images</h3>
+          <p>MRI, fMRI, astronomical composites, and microscopy images are filtered renderings that convert measurements into visible formats.</p>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Image type</th><th>Naive reading</th><th>Constructive reality</th><th>Teaching value</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Femto-photography</td><td>We are watching light in real time</td><td>We are seeing a statistically reconstructed event</td><td>Shows that visibility can be assembled</td></tr>
+          <tr><td>Lens flare in deep-space imaging</td><td>There is a beam in space</td><td>There is an optical artifact inside the instrument system</td><td>Shows observer and apparatus dependence</td></tr>
+          <tr><td>MRI / fMRI</td><td>Direct picture of thought</td><td>Processed contrast map correlated with activity</td><td>Shows interpretation layered onto measurement</td></tr>
+          <tr><td>Electron microscopy</td><td>Atoms plainly seen</td><td>Signal-derived rendering of interactions or density</td><td>Shows how image and theory intertwine</td></tr>
+        </tbody>
+      </table>
+      <div class="note">Teaching point: once students grasp that images are constructed too, they become much better at understanding why equations and phrases are not raw reality either.</div>
+    </section>
+
+    <section id="domains">
+      <div class="kicker">7. Domain explorer</div>
+      <h2>Statement explorer by scientific domain</h2>
+      <p class="section-intro">Open the cards below. Each statement is treated in three layers: a more precise or mechanistic reconstruction, a Cartwright-style critique of model domain and idealization, and a Wittgenstein-style critique of language, metaphor, or grammar. Use the filter buttons to focus the page on one domain at a time.</p>
+
+      <div class="pill-bar">
+        <button class="filter-btn active" data-filter="all">Show all</button>
+        <button class="filter-btn" data-filter="mechanics">Classical mechanics</button>
+        <button class="filter-btn" data-filter="thermo">Thermodynamics</button>
+        <button class="filter-btn" data-filter="em">Electromagnetism</button>
+        <button class="filter-btn" data-filter="wave">Wave and quantum</button>
+        <button class="filter-btn" data-filter="modern">Modern physics</button>
+        <button class="filter-btn" data-filter="models">Model comparison</button>
+      </div>
+
+      <article class="domain-card domain" data-domain="mechanics">
+        <div class="domain-head">
+          <div>
+            <h3>Classical mechanics</h3>
+            <p>Mechanics is especially good for this argument because classroom phrases are often short, memorable, and highly anthropomorphic: objects “want,” inertia “resists,” gravity “pulls,” centrifugal force “pushes.”</p>
+          </div>
+          <div class="summary-box">
+            <strong>Teaching focus</strong>
+            <p>Distinguish equations from metaphors and state the conditions under which the model holds.</p>
+          </div>
+        </div>
+        <div class="statement-list">
+          <details class="statement" open>
+            <summary><span>A net force causes acceleration.</span><span class="statement-meta">Newtonian shorthand</span></summary>
+            <div class="statement-body">
+              <div class="lens mech"><h4>Mechanistic reconstruction</h4><p>Newton’s second law relates net external force, mass, and acceleration in an idealized inertial frame. Acceleration is not an extra thing being pushed into existence; it is the kinematic quantity specified by the relation between net force and mass.</p></div>
+              <div class="lens cart"><h4>Cartwright lens</h4><p>The law works cleanly only under model conditions such as inertial framing, manageable bodies, and tractable forces. Outside those conditions the simple phrasing becomes misleading.</p></div>
+              <div class="lens witt"><h4>Wittgenstein lens</h4><p>The word “causes” imports ordinary causal grammar into a formal relation. Students may imagine force as a little agent rather than a quantity inside an equation.</p></div>
+            </div>
+          </details>
+          <details class="statement">
+            <summary><span>An object wants to stay at rest or in uniform motion unless acted on.</span><span class="statement-meta">anthropomorphic inertia</span></summary>
+            <div class="statement-body">
+              <div class="lens mech"><h4>Mechanistic reconstruction</h4><p>In the absence of net external force, velocity remains constant. The object does not “want” anything; no net force implies no acceleration.</p></div>
+              <div class="lens cart"><h4>Cartwright lens</h4><p>This is a model idealization about motion when forces cancel or vanish, not evidence of any teleology in matter.</p></div>
+              <div class="lens witt"><h4>Wittgenstein lens</h4><p>“Wants” is borrowed from human motivation. It clarifies initial intuition but blurs the line between ordinary and technical use.</p></div>
+            </div>
+          </details>
+          <details class="statement">
+            <summary><span>Inertia is an object’s resistance to changes in motion.</span><span class="statement-meta">metaphor of resistance</span></summary>
+            <div class="statement-body">
+              <div class="lens mech"><h4>Mechanistic reconstruction</h4><p>Inertia is quantified by mass in the relation F = ma. Greater mass means smaller acceleration for a given force.</p></div>
+              <div class="lens cart"><h4>Cartwright lens</h4><p>“Resistance” sounds like an internal counter-force, but what we actually have is a parameter within the model structure.</p></div>
+              <div class="lens witt"><h4>Wittgenstein lens</h4><p>The grammar of “resistance” is familiar from friction, personality, and politics. Used here, it invites an overly literal picture.</p></div>
+            </div>
+          </details>
+          <details class="statement">
+            <summary><span>Mass is the amount of matter in an object.</span><span class="statement-meta">folk definition</span></summary>
+            <div class="statement-body">
+              <div class="lens mech"><h4>Mechanistic reconstruction</h4><p>In modern physics mass is an intrinsic property related to inertia and, in relativistic contexts, to energy.</p></div>
+              <div class="lens cart"><h4>Cartwright lens</h4><p>The phrase sounds simple but “matter” is itself not a clean explanatory primitive in many physical models.</p></div>
+              <div class="lens witt"><h4>Wittgenstein lens</h4><p>An everyday word is smuggled into a technical context with misleading familiarity.</p></div>
+            </div>
+          </details>
+          <details class="statement">
+            <summary><span>Work done is force times distance.</span><span class="statement-meta">helpful but narrow</span></summary>
+            <div class="statement-body">
+              <div class="lens mech"><h4>Mechanistic reconstruction</h4><p>The general definition is the integral of force along displacement. The simplified form applies only when force is constant and aligned with motion.</p></div>
+              <div class="lens cart"><h4>Cartwright lens</h4><p>The slogan is correct only in restricted model situations and hides angular and variable-force complications.</p></div>
+              <div class="lens witt"><h4>Wittgenstein lens</h4><p>The phrase sounds complete because it is short; its grammatical neatness hides the lost qualifications.</p></div>
+            </div>
+          </details>
+          <details class="statement">
+            <summary><span>Gravity pulls objects downward.</span><span class="statement-meta">Earth-centred picture</span></summary>
+            <div class="statement-body">
+              <div class="lens mech"><h4>Mechanistic reconstruction</h4><p>Near Earth, Newtonian gravity points toward Earth’s centre of mass. In general relativity, gravitational motion is modeled through spacetime curvature.</p></div>
+              <div class="lens cart"><h4>Cartwright lens</h4><p>“Downward” is coordinate-dependent and locally useful rather than universally basic.</p></div>
+              <div class="lens witt"><h4>Wittgenstein lens</h4><p>“Pulls” and “downward” are everyday locutions that work locally but do not scale to the deeper theory without residue.</p></div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="domain-card domain" data-domain="thermo">
+        <div class="domain-head">
+          <div>
+            <h3>Thermodynamics</h3>
+            <p>Thermodynamics is full of compressed language. Heat “flows,” entropy “increases,” systems “tend” toward disorder, and engines are judged by “efficiency.” These phrases are powerful but often covertly substance-like or teleological.</p>
+          </div>
+          <div class="summary-box">
+            <strong>Teaching focus</strong>
+            <p>Make the statistical structure visible and mark idealized conditions clearly.</p>
+          </div>
+        </div>
+        <div class="statement-list">
+          <details class="statement" open>
+            <summary><span>Heat flows from hot to cold spontaneously.</span><span class="statement-meta">fluid metaphor</span></summary>
+            <div class="statement-body">
+              <div class="lens mech"><h4>Mechanistic reconstruction</h4><p>When bodies at different temperatures are thermally coupled, net energy transfer occurs from higher to lower temperature until equilibrium, absent external work. The behaviour emerges statistically from many microscopic interactions.</p></div>
+              <div class="lens cart"><h4>Cartwright lens</h4><p>The rule depends on the modeled conditions. Devices such as heat pumps show that the compressed phrase is not a universal one-line truth.</p></div>
+              <div class="lens witt"><h4>Wittgenstein lens</h4><p>“Flows” suggests a fluid and “spontaneously” suggests intention or agency. Both are grammatically tempting and physically risky.</p></div>
+            </div>
+          </details>
+          <details class="statement">
+            <summary><span>Energy can only be transferred, not created or destroyed.</span><span class="statement-meta">conservation slogan</span></summary>
+            <div class="statement-body">
+              <div class="lens mech"><h4>Mechanistic reconstruction</h4><p>Within an isolated system and a defined model, total energy remains constant while changing form.</p></div>
+              <div class="lens cart"><h4>Cartwright lens</h4><p>Conservation belongs to formal setups with specified boundaries. The boundaries do the work.</p></div>
+              <div class="lens witt"><h4>Wittgenstein lens</h4><p>The slogan sounds almost moral or metaphysical. Students may imagine “energy” as a hidden stuff.</p></div>
+            </div>
+          </details>
+          <details class="statement">
+            <summary><span>Entropy always increases; systems tend toward disorder.</span><span class="statement-meta">most famous oversimplification</span></summary>
+            <div class="statement-body">
+              <div class="lens mech"><h4>Mechanistic reconstruction</h4><p>For isolated systems, entropy does not decrease. Statistical mechanics relates entropy to the number of microstates compatible with the macrostate.</p></div>
+              <div class="lens cart"><h4>Cartwright lens</h4><p>The conditions matter: isolation, coarse graining, and reversible limits all affect the claim.</p></div>
+              <div class="lens witt"><h4>Wittgenstein lens</h4><p>“Disorder” is catchy but imprecise. Its everyday meaning drags learners away from the technical one.</p></div>
+            </div>
+          </details>
+          <details class="statement">
+            <summary><span>Temperature measures the average kinetic energy of molecules.</span><span class="statement-meta">works best for ideal gases</span></summary>
+            <div class="statement-body">
+              <div class="lens mech"><h4>Mechanistic reconstruction</h4><p>For ideal monatomic gases, temperature is proportional to average translational kinetic energy. In broader systems it reflects energy distribution across degrees of freedom.</p></div>
+              <div class="lens cart"><h4>Cartwright lens</h4><p>This is a model-specific simplification and fails as a universal definition.</p></div>
+              <div class="lens witt"><h4>Wittgenstein lens</h4><p>The word “measures” can mislead students into thinking there is a one-to-one identity rather than a model relation.</p></div>
+            </div>
+          </details>
+          <details class="statement">
+            <summary><span>Cold is the absence of heat.</span><span class="statement-meta">bad grammar, bad physics</span></summary>
+            <div class="statement-body">
+              <div class="lens mech"><h4>Mechanistic reconstruction</h4><p>Cold is not a physical quantity in thermodynamics. Heat is energy transfer due to temperature difference; colder systems still possess internal energy.</p></div>
+              <div class="lens cart"><h4>Cartwright lens</h4><p>The phrase collapses a precise model into an intuitive but inaccurate contrast term.</p></div>
+              <div class="lens witt"><h4>Wittgenstein lens</h4><p>This is a grammatical trap. The sentence borrows the structure of “darkness is absence of light” where the analogy does not carry over well.</p></div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="domain-card domain" data-domain="em">
+        <div class="domain-head">
+          <div>
+            <h3>Electromagnetism</h3>
+            <p>Electricity teaching often relies on vivid analogies and historical conventions. These can be indispensable for beginners, but they also create some of the most persistent misconceptions in physics classrooms.</p>
+          </div>
+          <div class="summary-box">
+            <strong>Teaching focus</strong>
+            <p>Separate analogy, convention, and field description. Say explicitly when a sentence is a user-level model rather than literal mechanism.</p>
+          </div>
+        </div>
+        <div class="statement-list">
+          <details class="statement" open>
+            <summary><span>Electric current flows from the positive terminal to the negative terminal.</span><span class="statement-meta">convention versus carriers</span></summary>
+            <div class="statement-body">
+              <div class="lens mech"><h4>Mechanistic reconstruction</h4><p>Conventional current is defined as positive-to-negative. In metallic conductors the charge carriers are electrons drifting the other way.</p></div>
+              <div class="lens cart"><h4>Cartwright lens</h4><p>This is partly a modeling convention, not a simple picture of what all charge carriers are physically doing.</p></div>
+              <div class="lens witt"><h4>Wittgenstein lens</h4><p>The grammar of “flows” encourages literal picturing. Conventions then get mistaken for physical direction.</p></div>
+            </div>
+          </details>
+          <details class="statement">
+            <summary><span>Electricity flows like water through a pipe.</span><span class="statement-meta">useful analogy, limited reach</span></summary>
+            <div class="statement-body">
+              <div class="lens mech"><h4>Mechanistic reconstruction</h4><p>The analogy maps current to flow rate, voltage to pressure difference, and resistance to restriction. It helps with simple circuit relations but not with field propagation or quantum effects.</p></div>
+              <div class="lens cart"><h4>Cartwright lens</h4><p>Analogy is domain-limited. It succeeds in a pedagogical slice, not as a global description of electromagnetism.</p></div>
+              <div class="lens witt"><h4>Wittgenstein lens</h4><p>Here the language-game is openly metaphorical. The teaching task is not to ban the metaphor but to show its stopping point.</p></div>
+            </div>
+          </details>
+          <details class="statement">
+            <summary><span>The battery pushes electrons through the circuit.</span><span class="statement-meta">agent metaphor</span></summary>
+            <div class="statement-body">
+              <div class="lens mech"><h4>Mechanistic reconstruction</h4><p>A battery establishes a potential difference and an electric field that produces charge drift in a conductive path.</p></div>
+              <div class="lens cart"><h4>Cartwright lens</h4><p>The compressed phrase hides field structure and boundary conditions while substituting a simple mechanical picture.</p></div>
+              <div class="lens witt"><h4>Wittgenstein lens</h4><p>“Pushes” turns the battery into an actor. That is linguistically vivid and conceptually dangerous.</p></div>
+            </div>
+          </details>
+          <details class="statement">
+            <summary><span>Opposite charges attract and like charges repel.</span><span class="statement-meta">true enough, too bare</span></summary>
+            <div class="statement-body">
+              <div class="lens mech"><h4>Mechanistic reconstruction</h4><p>Coulomb’s law gives the magnitude and direction of the interaction between charges under specified conditions.</p></div>
+              <div class="lens cart"><h4>Cartwright lens</h4><p>The slogan omits distance, medium, geometry, and many-body effects. It is a sharp educational simplification.</p></div>
+              <div class="lens witt"><h4>Wittgenstein lens</h4><p>“Attract” and “repel” sound intentional. The more precise idea is directional force relation.</p></div>
+            </div>
+          </details>
+          <details class="statement">
+            <summary><span>Capacitors store electricity.</span><span class="statement-meta">container metaphor</span></summary>
+            <div class="statement-body">
+              <div class="lens mech"><h4>Mechanistic reconstruction</h4><p>A capacitor stores electric potential energy in the electric field between conductors while maintaining separated charge.</p></div>
+              <div class="lens cart"><h4>Cartwright lens</h4><p>The phrase hides the model distinction between charge, potential difference, and stored energy.</p></div>
+              <div class="lens witt"><h4>Wittgenstein lens</h4><p>“Store” makes students imagine a container full of a substance called electricity. The metaphor helps and misleads in one stroke.</p></div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="domain-card domain" data-domain="wave">
+        <div class="domain-head">
+          <div>
+            <h3>Wave theory and quantum contrasts</h3>
+            <p>This is one of the richest domains for the argument because the same object of study, light, is taught through different models that work excellently in different regimes. Nothing could illustrate Cartwright more clearly, and almost nothing shows Wittgensteinian confusion faster.</p>
+          </div>
+          <div class="summary-box">
+            <strong>Teaching focus</strong>
+            <p>Do not force one ontology to carry every phenomenon. Show explicitly that different models earn their keep in different contexts.</p>
+          </div>
+        </div>
+        <div class="statement-list">
+          <details class="statement" open>
+            <summary><span>Light is a wave that travels through space.</span><span class="statement-meta">classical optics frame</span></summary>
+            <div class="statement-body">
+              <div class="lens mech"><h4>Mechanistic reconstruction</h4><p>Classically, light is modeled as an electromagnetic wave satisfying Maxwell’s equations and propagating at speed c in vacuum.</p></div>
+              <div class="lens cart"><h4>Cartwright lens</h4><p>This model is excellent for interference, diffraction, and polarization but not exhaustive across all regimes.</p></div>
+              <div class="lens witt"><h4>Wittgenstein lens</h4><p>“Travels” and “wave” invite fluid pictures and sometimes ghostly ether imagery. The phrase needs conceptual guarding.</p></div>
+            </div>
+          </details>
+          <details class="statement">
+            <summary><span>Light is made of photons, discrete packets of energy.</span><span class="statement-meta">quantum frame</span></summary>
+            <div class="statement-body">
+              <div class="lens mech"><h4>Mechanistic reconstruction</h4><p>Quantum electrodynamics treats light as quantized excitations of the electromagnetic field with energy E = hf.</p></div>
+              <div class="lens cart"><h4>Cartwright lens</h4><p>This description earns its role in contexts such as the photoelectric effect. It need not replace every classical treatment.</p></div>
+              <div class="lens witt"><h4>Wittgenstein lens</h4><p>“Made of” encourages students to imagine tiny pellets. That picture can become more obstructive than helpful.</p></div>
+            </div>
+          </details>
+          <details class="statement">
+            <summary><span>Light interferes with itself.</span><span class="statement-meta">famously puzzling phrase</span></summary>
+            <div class="statement-body">
+              <div class="lens mech"><h4>Mechanistic reconstruction</h4><p>Interference arises from the superposition of amplitudes under coherence conditions, producing constructive and destructive regions.</p></div>
+              <div class="lens cart"><h4>Cartwright lens</h4><p>The phenomenon depends on controlled conditions and loses force when coherence is lost.</p></div>
+              <div class="lens witt"><h4>Wittgenstein lens</h4><p>The phrase is effective only if one already knows that “itself” is not being used in an ordinary personal sense.</p></div>
+            </div>
+          </details>
+          <details class="statement">
+            <summary><span>Refraction bends light as it passes into a new medium.</span><span class="statement-meta">visual metaphor</span></summary>
+            <div class="statement-body">
+              <div class="lens mech"><h4>Mechanistic reconstruction</h4><p>Refraction is modeled through a change in phase velocity and the resulting change in propagation direction described by Snell’s law.</p></div>
+              <div class="lens cart"><h4>Cartwright lens</h4><p>The clean story assumes homogeneous media and hides microscopic complexity at the interface.</p></div>
+              <div class="lens witt"><h4>Wittgenstein lens</h4><p>“Bends” suggests a little rod being physically flexed. That image must be corrected by phase-front language.</p></div>
+            </div>
+          </details>
+          <details class="statement">
+            <summary><span>The photoelectric effect proves light is quantized.</span><span class="statement-meta">too strong a verb</span></summary>
+            <div class="statement-body">
+              <div class="lens mech"><h4>Mechanistic reconstruction</h4><p>Threshold-frequency behaviour is well explained by the photon model, which assigns discrete energy quanta to light-matter interactions.</p></div>
+              <div class="lens cart"><h4>Cartwright lens</h4><p>This is a strong success of a domain-specific model, not a universal one-sentence replacement for every optical description.</p></div>
+              <div class="lens witt"><h4>Wittgenstein lens</h4><p>“Proves” suggests finality. Students should hear this instead as evidence interpreted within a model framework.</p></div>
+            </div>
+          </details>
+          <details class="statement">
+            <summary><span>Compton scattering shows photons have momentum.</span><span class="statement-meta">interaction-specific success</span></summary>
+            <div class="statement-body">
+              <div class="lens mech"><h4>Mechanistic reconstruction</h4><p>Observed wavelength shifts are modeled successfully by assigning momentum p = h/λ to photons during scattering interactions.</p></div>
+              <div class="lens cart"><h4>Cartwright lens</h4><p>This is another instance of model success within a specific interaction regime.</p></div>
+              <div class="lens witt"><h4>Wittgenstein lens</h4><p>The word “particle” and its associated imagery must be handled carefully. It is not a stable ordinary object-concept carried unchanged into quantum use.</p></div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="domain-card domain" data-domain="modern">
+        <div class="domain-head">
+          <div>
+            <h3>Modern physics: relativity and astrophysics</h3>
+            <p>Modern physics often intensifies the gap between formal structure and classroom phrase. Statements become more conceptually loaded, more conditional, and more vulnerable to over-literal reading.</p>
+          </div>
+          <div class="summary-box">
+            <strong>Teaching focus</strong>
+            <p>Keep symmetry, frame dependence, and inferential status in view. Avoid presenting successful models as unveiled furniture of the cosmos.</p>
+          </div>
+        </div>
+        <div class="statement-list">
+          <details class="statement" open>
+            <summary><span>An object resists changes in its rotation according to its moment of inertia.</span><span class="statement-meta">rotational analogue with metaphor</span></summary>
+            <div class="statement-body">
+              <div class="lens mech"><h4>Mechanistic reconstruction</h4><p>Moment of inertia quantifies mass distribution about an axis, and in simple rigid-body contexts torque and angular acceleration satisfy τ = Iα.</p></div>
+              <div class="lens cart"><h4>Cartwright lens</h4><p>The relation belongs to a restricted model setting and the word “resists” should not be taken as a mysterious extra causal factor.</p></div>
+              <div class="lens witt"><h4>Wittgenstein lens</h4><p>Again the grammar of “resistance” invites reification. The equation is cleaner than the metaphor.</p></div>
+            </div>
+          </details>
+          <details class="statement">
+            <summary><span>Angular momentum is always conserved.</span><span class="statement-meta">missing conditions</span></summary>
+            <div class="statement-body">
+              <div class="lens mech"><h4>Mechanistic reconstruction</h4><p>Angular momentum is conserved when net external torque is zero, reflecting rotational symmetry.</p></div>
+              <div class="lens cart"><h4>Cartwright lens</h4><p>The hidden work is done by isolation conditions and specified system boundaries.</p></div>
+              <div class="lens witt"><h4>Wittgenstein lens</h4><p>“Always” is a dangerous word in science teaching because it suppresses conditional structure.</p></div>
+            </div>
+          </details>
+          <details class="statement">
+            <summary><span>All inertial reference frames are equivalent.</span><span class="statement-meta">formal claim, metaphysical temptation</span></summary>
+            <div class="statement-body">
+              <div class="lens mech"><h4>Mechanistic reconstruction</h4><p>Special relativity states that the laws of physics take the same form in all inertial frames, related by Lorentz transformations.</p></div>
+              <div class="lens cart"><h4>Cartwright lens</h4><p>This is a powerful formal idealization and must be distinguished from the practical use of approximate preferred frames.</p></div>
+              <div class="lens witt"><h4>Wittgenstein lens</h4><p>Technical terms such as “frame” and “equivalent” should not be allowed to slide into vague metaphysical slogans.</p></div>
+            </div>
+          </details>
+          <details class="statement">
+            <summary><span>Dark matter holds galaxies together.</span><span class="statement-meta">placeholder treated as object</span></summary>
+            <div class="statement-body">
+              <div class="lens mech"><h4>Mechanistic reconstruction</h4><p>Flat rotation curves and related observations are commonly modeled by positing additional non-luminous mass beyond visible baryonic matter.</p></div>
+              <div class="lens cart"><h4>Cartwright lens</h4><p>This is inference through a model, not direct visual disclosure of an entity.</p></div>
+              <div class="lens witt"><h4>Wittgenstein lens</h4><p>“Holds together” anthropomorphizes the relation, while “dark matter” easily hardens into a name that feels more concrete than the evidence alone warrants.</p></div>
+            </div>
+          </details>
+          <details class="statement">
+            <summary><span>Mass and energy are equivalent.</span><span class="statement-meta">formula versus everyday equivalence</span></summary>
+            <div class="statement-body">
+              <div class="lens mech"><h4>Mechanistic reconstruction</h4><p>Relativity relates rest mass and energy through E = mc², enabling quantitatively precise conversion discussions in suitable contexts.</p></div>
+              <div class="lens cart"><h4>Cartwright lens</h4><p>The statement is model-bound to relativity and gains meaning from that formal framework.</p></div>
+              <div class="lens witt"><h4>Wittgenstein lens</h4><p>“Equivalent” in everyday speech does not match its formal role in a physical relation. Students need that distinction explicitly.</p></div>
+            </div>
+          </details>
+          <details class="statement">
+            <summary><span>Moving clocks run slower.</span><span class="statement-meta">misleading mechanical image</span></summary>
+            <div class="statement-body">
+              <div class="lens mech"><h4>Mechanistic reconstruction</h4><p>Time dilation means that elapsed proper time depends on relative motion between inertial frames; clocks do not malfunction but register different intervals in a law-governed way.</p></div>
+              <div class="lens cart"><h4>Cartwright lens</h4><p>The classroom statement compresses a formal frame-dependent relation into a striking but potentially crude phrase.</p></div>
+              <div class="lens witt"><h4>Wittgenstein lens</h4><p>“Run slower” suggests gears dragging. That is exactly the picture to prevent.</p></div>
+            </div>
+          </details>
+        </div>
+      </article>
+
+      <article class="domain-card domain" data-domain="models">
+        <div class="domain-head">
+          <div>
+            <h3>Model comparison: ideal and non-ideal gases</h3>
+            <p>This case is especially useful because it makes the status of idealization explicit. It also lets students see how easily scientific language slides into anthropomorphic or norm-governed forms: gases “behave,” “deviate,” “resist,” “cohere,” and even “disobey.”</p>
+          </div>
+          <div class="summary-box">
+            <strong>Teaching focus</strong>
+            <p>Teach the model as a tool, not as a failed attempt to state what gas really is once and for all.</p>
+          </div>
+        </div>
+        <div class="statement-list">
+          <details class="statement" open>
+            <summary><span>The ideal gas behaves perfectly.</span><span class="statement-meta">normative metaphor</span></summary>
+            <div class="statement-body">
+              <div class="lens mech"><h4>Model clarification</h4><p>The ideal gas is a deliberately simplified model in which particles do not interact except through elastic collisions and occupy negligible volume.</p></div>
+              <div class="lens cart"><h4>Cartwright lens</h4><p>Its power lies precisely in idealization; it is not expected to match every real gas under every condition.</p></div>
+              <div class="lens witt"><h4>Wittgenstein lens</h4><p>“Behaves perfectly” imports moral and social grammar into a mathematical model.</p></div>
+            </div>
+          </details>
+          <details class="statement">
+            <summary><span>Non-ideal gases deviate from ideal behaviour.</span><span class="statement-meta">the model becomes the norm</span></summary>
+            <div class="statement-body">
+              <div class="lens mech"><h4>Model clarification</h4><p>Real gases show measurable departures from the ideal relation when intermolecular effects and finite molecular volume matter.</p></div>
+              <div class="lens cart"><h4>Cartwright lens</h4><p>The so-called deviation does not mean reality is getting physics wrong. It means the model’s scope has been reached.</p></div>
+              <div class="lens witt"><h4>Wittgenstein lens</h4><p>“Deviate” suggests failure to meet a standard. The standard is ours, not nature’s.</p></div>
+            </div>
+          </details>
+          <details class="statement">
+            <summary><span>The gas resists compression due to repulsive forces.</span><span class="statement-meta">mixed metaphor and model input</span></summary>
+            <div class="statement-body">
+              <div class="lens mech"><h4>Model clarification</h4><p>At shorter intermolecular separations, effective repulsive interactions alter the pressure-volume relation.</p></div>
+              <div class="lens cart"><h4>Cartwright lens</h4><p>“Repulsive force” is a model ingredient. The explanatory gain comes from the parameterized treatment, not from vivid language alone.</p></div>
+              <div class="lens witt"><h4>Wittgenstein lens</h4><p>“Resists” anthropomorphizes again and should be marked as shorthand.</p></div>
+            </div>
+          </details>
+          <details class="statement">
+            <summary><span>Real gases disobey the ideal gas law.</span><span class="statement-meta">laws are not commands</span></summary>
+            <div class="statement-body">
+              <div class="lens mech"><h4>Model clarification</h4><p>Real gases are not governed adequately by the ideal gas relation in all regimes; other equations of state capture the behaviour more accurately.</p></div>
+              <div class="lens cart"><h4>Cartwright lens</h4><p>This is the clearest example of patchwork lawfulness: different models serve different ranges.</p></div>
+              <div class="lens witt"><h4>Wittgenstein lens</h4><p>“Disobey” sneaks in a legal and moral frame. Nature is not breaking a rule; our model has reached its limit.</p></div>
+            </div>
+          </details>
+        </div>
+      </article>
+    </section>
+
+    <section id="method">
+      <div class="kicker">8. Method</div>
+      <h2>The 3-step explanation method</h2>
+      <p class="section-intro">This section turns the philosophy into a classroom procedure. The point is not to ban simplified explanations but to discipline them. Every major statement can be passed through the same three-step method.</p>
+      <div class="grid-3">
+        <div class="card"><h3>Step 1. State the textbook phrase</h3><p>Write the familiar classroom statement exactly as it is usually heard. Preserve the simplicity before criticizing it.</p></div>
+        <div class="card"><h3>Step 2. Rebuild the precision</h3><p>Rewrite the phrase as a more careful model-based, mechanistic, statistical, or formal explanation.</p></div>
+        <div class="card"><h3>Step 3. Diagnose the language</h3><p>Ask what the phrase hides. Is the problem mainly idealization, metaphor, convention, or ontological overreach?</p></div>
+      </div>
+
+      <div class="grid-2" style="margin-top:18px;">
+        <div class="card">
+          <h3>Worked example: “Capacitors store electricity.”</h3>
+          <p><strong>Step 1:</strong> Textbook phrase: capacitors store electricity.</p>
+          <p><strong>Step 2:</strong> More precise version: a capacitor stores electric potential energy in the electric field between conductors while maintaining separated charge.</p>
+          <p><strong>Step 3:</strong> Diagnosis: the phrase uses container language and an imprecise noun. It is memorable but invites a false substance picture.</p>
+        </div>
+        <div class="card">
+          <h3>Worked example: “Heat flows from hot to cold.”</h3>
+          <p><strong>Step 1:</strong> Textbook phrase: heat flows from hot to cold.</p>
+          <p><strong>Step 2:</strong> More precise version: net thermal energy transfer occurs from higher to lower temperature in the absence of external work, consistent with the second law under specified conditions.</p>
+          <p><strong>Step 3:</strong> Diagnosis: the phrase is powerful compression but wrongly suggests that heat is a fluid-like substance.</p>
+        </div>
+        <div class="card">
+          <h3>Worked example: “Dark matter holds galaxies together.”</h3>
+          <p><strong>Step 1:</strong> Textbook phrase: dark matter holds galaxies together.</p>
+          <p><strong>Step 2:</strong> More precise version: galactic rotation data are commonly modeled by positing additional non-luminous mass beyond visible matter.</p>
+          <p><strong>Step 3:</strong> Diagnosis: successful inference has been converted into a concrete narrative picture.</p>
+        </div>
+        <div class="card">
+          <h3>Worked example: “The photoelectric effect proves light is quantized.”</h3>
+          <p><strong>Step 1:</strong> Textbook phrase: the photoelectric effect proves light is quantized.</p>
+          <p><strong>Step 2:</strong> More precise version: threshold-frequency behaviour is explained elegantly by a photon model with discrete energy transfer.</p>
+          <p><strong>Step 3:</strong> Diagnosis: the phrase overstates evidential finality and suppresses the context in which the model earns its success.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="glossary">
+      <div class="kicker">9. Glossary</div>
+      <h2>Key terms for the teaching framework</h2>
+      <div class="grid-3">
+        <div class="card"><h3>Language-game</h3><p>A term from Wittgenstein indicating that words gain meaning from their use within specific practices rather than from hidden essences.</p></div>
+        <div class="card"><h3>Idealization</h3><p>A deliberate simplification that makes modeling tractable while sacrificing some realism.</p></div>
+        <div class="card"><h3>Model domain</h3><p>The range of conditions under which a theory, law, or equation is intended to work well.</p></div>
+        <div class="card"><h3>Reification</h3><p>Treating an abstract relation, parameter, or placeholder as though it were a self-standing thing.</p></div>
+        <div class="card"><h3>Explanatory compression</h3><p>The reduction of complex empirical patterns into compact equations, phrases, diagrams, or models that remain usable.</p></div>
+        <div class="card"><h3>Phenomenological model</h3><p>A model that fits and predicts observed behaviour without necessarily revealing the deep ontology behind it.</p></div>
+        <div class="card"><h3>Mechanistic explanation</h3><p>An explanation that describes a process in terms of parts, interactions, and causal sequence.</p></div>
+        <div class="card"><h3>Symmetry-based explanation</h3><p>An explanation that derives structure or conservation from invariance under transformation.</p></div>
+        <div class="card"><h3>Constructed image</h3><p>A visual representation produced through reconstruction, filtering, processing, and interpretive choices rather than direct raw seeing.</p></div>
+      </div>
+    </section>
+
+    <section id="exercises">
+      <div class="kicker">10. Exercises</div>
+      <h2>Exercises, seminar prompts, and assessment ideas</h2>
+      <p class="section-intro">These can be used in a classroom, reading group, or teacher-development session. They escalate from identification to reconstruction to evaluation.</p>
+      <div class="grid-2">
+        <div class="exercise">
+          <h3>Exercise A: Identify the metaphor</h3>
+          <p>For each phrase below, identify the metaphor or borrowed grammar and explain why it helps.</p>
+          <ul>
+            <li>Light bends when it enters glass.</li>
+            <li>The battery pushes electrons.</li>
+            <li>Entropy is disorder.</li>
+            <li>Dark matter holds galaxies together.</li>
+          </ul>
+        </div>
+        <div class="exercise">
+          <h3>Exercise B: Identify the hidden assumptions</h3>
+          <p>List the domain conditions being suppressed in each statement.</p>
+          <ul>
+            <li>Energy is always conserved.</li>
+            <li>No engine can be 100% efficient.</li>
+            <li>Temperature measures average kinetic energy.</li>
+            <li>All inertial frames are equivalent.</li>
+          </ul>
+        </div>
+        <div class="exercise">
+          <h3>Exercise C: Rebuild the phrase</h3>
+          <p>Rewrite each statement in a more precise way while keeping it understandable to a student.</p>
+          <ul>
+            <li>Capacitors store electricity.</li>
+            <li>Current flows from positive to negative.</li>
+            <li>The photoelectric effect proves light is quantized.</li>
+            <li>Mass is the amount of matter in an object.</li>
+          </ul>
+        </div>
+        <div class="exercise">
+          <h3>Exercise D: Which lens fits best?</h3>
+          <p>Decide whether the main problem in each case is mostly Wittgensteinian, mostly Cartwrightian, or both.</p>
+          <ul>
+            <li>The ideal gas behaves perfectly.</li>
+            <li>Gravity pulls objects downward.</li>
+            <li>Light is made of photons.</li>
+            <li>Moving clocks run slower.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:18px;">
+        <div class="exercise">
+          <h3>Longer seminar prompt</h3>
+          <p>Debate the following claim: <em>Science does not reveal reality directly; it engineers workable compressions of reality.</em> Your discussion should include at least one example from mechanics, one from thermodynamics, and one from constructed scientific imaging.</p>
+        </div>
+        <div class="exercise">
+          <h3>Assessment task</h3>
+          <p>Choose one scientific statement from your own subject area. Build a 700-word analysis under the headings: textbook statement, precise reconstruction, hidden assumptions, Wittgenstein critique, Cartwright critique, and improved teaching version.</p>
+        </div>
+      </div>
+
+      <div class="rubric">
+        <div class="cell"><h4>Emerging</h4><p>Identifies metaphor but does not yet explain why it misleads.</p></div>
+        <div class="cell"><h4>Developing</h4><p>Can reconstruct the scientific statement more precisely.</p></div>
+        <div class="cell"><h4>Secure</h4><p>Can distinguish language problem from model-domain problem.</p></div>
+        <div class="cell"><h4>Advanced</h4><p>Can explain why compressed explanations are still valuable despite their limits.</p></div>
+      </div>
+    </section>
+
+    <section id="closing">
+      <div class="kicker">11. Closing</div>
+      <h2>What science gives us</h2>
+      <div class="quote">Science succeeds not because it strips away every veil and presents reality untouched, but because it builds disciplined forms of speech, mathematics, and imagery that compress the world well enough to predict, intervene, compare, and teach.</div>
+      <p class="section-intro" style="margin-top:16px;">This is not a reduction of science. It is a more respectful account of how science actually works. Models are not failures because they are idealized. Metaphors are not failures because they are borrowed. Images are not failures because they are processed. The real pedagogical task is to make their status visible.</p>
+    </section>
+
+    <p class="footer"><a href="https://leelemacjames.github.io/explanationCompression/" style="color:var(--accent);font-weight:600;">Read the full illustrated walkthrough &rarr;</a><br>Single-file HTML teaching piece with interactive domain filtering and expandable analysis cards.</p>
+  </main>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const domains = document.querySelectorAll('.domain');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        buttons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        domains.forEach(card => {
+          const show = filter === 'all' || card.dataset.domain === filter;
+          card.style.display = show ? 'block' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
